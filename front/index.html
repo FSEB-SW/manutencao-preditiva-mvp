@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manutenção Preditiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Manutenção Preditiva</h1>
+    <p>Informe as condições de operação da máquina e o modelo de machine learning prevê se ela vai falhar.</p>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <h2>Condições de operação</h2>
+      <div class="exemplos">
+        <span>Preencher com um exemplo:</span>
+        <button type="button" data-exemplo="normal">Operação normal</button>
+        <button type="button" data-exemplo="sobrecarga">Sobrecarga com ferramenta gasta</button>
+        <button type="button" data-exemplo="calor">Dissipação de calor ruim</button>
+      </div>
+
+      <form id="formulario" novalidate>
+        <label>Tipo de produto
+          <select name="tipo" required>
+            <option value="L">L - qualidade baixa</option>
+            <option value="M">M - qualidade média</option>
+            <option value="H">H - qualidade alta</option>
+          </select>
+        </label>
+        <label>Temperatura do ar (K)
+          <input type="number" name="temp_ar_k" step="0.1" min="290" max="310" required>
+        </label>
+        <label>Temperatura do processo (K)
+          <input type="number" name="temp_processo_k" step="0.1" min="300" max="320" required>
+        </label>
+        <label>Rotação (rpm)
+          <input type="number" name="rotacao_rpm" step="1" min="1000" max="3000" required>
+        </label>
+        <label>Torque (N.m)
+          <input type="number" name="torque_nm" step="0.1" min="0" max="100" required>
+        </label>
+        <label>Desgaste da ferramenta (min)
+          <input type="number" name="desgaste_min" step="1" min="0" max="300" required>
+        </label>
+        <button type="submit" class="principal">Prever</button>
+      </form>
+      <p id="erro" class="erro" hidden></p>
+    </section>
+
+    <section id="resultado" class="cartao resultado" hidden>
+      <h2>Resultado</h2>
+      <p id="rotulo" class="rotulo"></p>
+      <p id="probabilidade"></p>
+    </section>
+
+    <section class="cartao modelo">
+      <h2>Modelo embarcado</h2>
+      <dl id="modelo">
+        <dt>Algoritmo</dt><dd id="algoritmo">carregando...</dd>
+        <dt>Métricas no conjunto de teste</dt><dd id="metricas">-</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>MVP da pós-graduação em Engenharia de Software, PUC-Rio. Dados: AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0).</footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
