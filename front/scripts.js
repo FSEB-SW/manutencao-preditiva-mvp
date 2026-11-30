@@ -39,7 +39,7 @@ function mostrarResultado(resultado) {
   document.getElementById('rotulo').textContent = resultado.rotulo;
   document.getElementById('probabilidade').textContent = resultado.probabilidade_falha === null
     ? ''
-    : `Probabilidade estimada de falha: ${(resultado.probabilidade_falha * 100).toFixed(1)}%`;
+    : `Probabilidade estimada de falha: ${(resultado.probabilidade_falha * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 }
 
 async function prever(evento) {
