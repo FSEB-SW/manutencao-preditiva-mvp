@@ -4,6 +4,8 @@ MVP da Sprint **Qualidade de Software, Segurança e Sistemas Inteligentes** da p
 
 Um modelo de machine learning treinado com o dataset AI4I 2020 prevê, a partir das condições de operação de uma fresadora, se a máquina vai falhar. O modelo é servido de forma embarcada numa aplicação full stack: o back-end em Flask carrega o arquivo do modelo e o front-end recebe os dados e mostra a predição.
 
+**Vídeo de apresentação:** https://youtu.be/5ZolF6sPfXk
+
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FSEB-SW/manutencao-preditiva-mvp/blob/main/notebook/manutencao_preditiva.ipynb)
 
 | # | Entregável | Onde |
@@ -13,7 +15,7 @@ Um modelo de machine learning treinado com o dataset AI4I 2020 prevê, a partir 
 | 3 | Front-end | [`front/`](front/) |
 | 4 | Teste de desempenho do modelo (PyTest) | [`api/tests/test_desempenho_modelo.py`](api/tests/test_desempenho_modelo.py) |
 | 5 | Reflexão sobre software seguro | Seção 10.1 do notebook e [abaixo](#segurança) |
-| 6 | Vídeo de apresentação | (link a incluir) |
+| 6 | Vídeo de apresentação (2:21) | YouTube: https://youtu.be/5ZolF6sPfXk e arquivo [`video/mvp-manutencao-preditiva.mp4`](video/mvp-manutencao-preditiva.mp4) |
 | 7 | Dataset | [`dados/`](dados/) |
 
 ## Resultado
@@ -89,6 +91,7 @@ api/          back-end Flask
   modelo/     pipeline.pkl, pipeline.sha256, metadados.json
   tests/      testes PyTest e golden dataset
 front/        front-end HTML, CSS e JavaScript
+video/        vídeo de apresentação (narração com modelo de voz do autor gerado por IA)
 ```
 
 ## Dataset
