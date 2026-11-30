@@ -1,0 +1,102 @@
+:root {
+  --texto: #1f2933;
+  --suave: #616e7c;
+  --borda: #d9e2ec;
+  --fundo: #f5f7fa;
+  --azul: #1f3a5f;
+  --verde: #1e7b4d;
+  --vermelho: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+header, main, footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header { padding-top: 32px; }
+header h1 { margin: 0 0 8px; color: var(--azul); }
+header p { margin: 0 0 24px; color: var(--suave); }
+
+.cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.cartao h2 { margin: 0 0 16px; font-size: 1.1rem; }
+
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 20px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--texto);
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--azul);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--azul);
+  cursor: pointer;
+}
+
+button.principal {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 10px 28px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.erro { color: var(--vermelho); margin: 12px 0 0; }
+
+.rotulo { font-size: 1.4rem; font-weight: 600; margin: 0 0 6px; }
+.resultado.sem-falha { border-left: 6px solid var(--verde); }
+.resultado.sem-falha .rotulo { color: var(--verde); }
+.resultado.com-falha { border-left: 6px solid var(--vermelho); }
+.resultado.com-falha .rotulo { color: var(--vermelho); }
+
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+dt { color: var(--suave); }
+dd { margin: 0; }
+
+footer { color: var(--suave); font-size: 0.8rem; padding-bottom: 32px; }
