@@ -69,8 +69,9 @@ async function carregarModelo() {
     const resposta = await fetch(`${API}/modelo`);
     const modelo = await resposta.json();
     document.getElementById('algoritmo').textContent = modelo.algoritmo;
+    const nomes = { f1: 'F1', recall: 'Recall', precisao: 'Precisão', acuracia: 'Acurácia' };
     document.getElementById('metricas').textContent = Object.entries(modelo.metricas_teste)
-      .map(([nome, valor]) => `${nome}: ${valor}`)
+      .map(([chave, valor]) => `${nomes[chave] || chave}: ${valor.toLocaleString('pt-BR', { minimumFractionDigits: 3 })}`)
       .join(' | ');
   } catch (erro) {
     document.getElementById('algoritmo').textContent = 'API indisponível';

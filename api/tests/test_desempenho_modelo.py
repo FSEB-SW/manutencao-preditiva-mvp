@@ -5,8 +5,12 @@ o conjunto de teste reservado no notebook e nunca visto no treino. Se um modelo
 novo for colocado em api/modelo/ e não atingir os limites abaixo, o teste falha
 e a implantação é barrada no CI.
 
-Os limites foram definidos pelo desempenho do modelo atual no teste, com folga,
-e acima da linha de base trivial ("nunca falha"), que tem recall e F1 iguais a zero.
+Como os limites foram definidos: o modelo atual tem, na validação cruzada, F1 de
+0,89 com desvio de 0,04, e no golden dataset F1 0,903, recall 0,824, precisão 1,0
+e acurácia 0,994. Os limites ficam cerca de dois desvios abaixo da média da
+validação cruzada, para tolerar a variação natural de um retreino sem aceitar
+um modelo claramente pior. A linha de base trivial ("nunca falha") tem recall e
+F1 iguais a zero e acurácia de 96,6%.
 """
 from pathlib import Path
 
@@ -19,9 +23,9 @@ from modelo import Preditor, carregar_modelo
 GOLDEN = Path(__file__).parent / "dados" / "golden.csv"
 
 # Requisitos de desempenho do modelo (classe falha).
-LIMIAR_F1 = 0.75
+LIMIAR_F1 = 0.80
 LIMIAR_RECALL = 0.75
-LIMIAR_PRECISAO = 0.70
+LIMIAR_PRECISAO = 0.80
 # A acurácia só vale se superar quem responde sempre "sem falha" (cerca de 96,6%).
 LIMIAR_ACURACIA = 0.98
 

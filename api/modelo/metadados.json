@@ -1,0 +1,18 @@
+{
+  "algoritmo": "CART (DecisionTreeClassifier)",
+  "hiperparametros": {
+    "escala": "passthrough",
+    "modelo__class_weight": null,
+    "modelo__criterion": "gini",
+    "modelo__max_depth": 5,
+    "modelo__min_samples_leaf": 1
+  },
+  "metricas_teste": {
+    "f1": 0.903,
+    "recall": 0.824,
+    "precisao": 1.0,
+    "acuracia": 0.994
+  },
+  "versao_scikit_learn": "1.9.1",
+  "treinado_em": "30/11/2026 12:59"
+}
